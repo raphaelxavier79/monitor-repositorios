@@ -1,0 +1,360 @@
+[
+ {
+  "tipo": "duplicata",
+  "id": "RDS007",
+  "nome": "Repositório Institucional da UFAM",
+  "de": "http://riu.ufam.edu.br/",
+  "para": "RDS006",
+  "detalhe": "mesmo OAI que RDS006"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS009",
+  "nome": "Repositório Institucional do IFAM",
+  "de": "http://repositorio.ifam.edu.br/jspui/",
+  "para": "https://ri.ifam.edu.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS018",
+  "nome": "Repositório Institucional da Escola Bahiana de Medicina e Saúde Pública",
+  "de": "https://www.repositorio.bahiana.edu.br:8443/jspui/",
+  "para": "RDS017",
+  "detalhe": "mesmo OAI que RDS017"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS019",
+  "nome": "Repositório Institucional da UFRB",
+  "de": "http://www.repositorio.ufrb.edu.br/",
+  "para": "https://ri.ufrb.edu.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS019",
+  "nome": "Repositório Institucional da UFRB",
+  "de": "http://www.repositorio.ufrb.edu.br/",
+  "para": "RDS013",
+  "detalhe": "mesmo OAI que RDS013"
+ },
+ {
+  "tipo": "sem_uf",
+  "id": "RDS022",
+  "nome": "Bioline International (Reference Center on Environmental Information)",
+  "de": "http://www.bioline.org.br/",
+  "detalhe": "UF não informada"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS034",
+  "nome": "Biblioteca Digital do IDP",
+  "de": "http://www.idp.edu.br/dspace",
+  "para": "https://repositorio.idp.edu.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS036",
+  "nome": "Biblioteca Digital e Sonora (BDS)",
+  "de": "https://bce.unb.br/bibliotecas-digitais/bds/",
+  "para": "https://repositorio.unb.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS037",
+  "nome": "Biblioteca Virtual Sobre Corrupcao",
+  "de": "https://bvc.cgu.gov.br/",
+  "para": "https://basedeconhecimento.cgu.gov.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS039",
+  "nome": "Federal Senate Digital Library",
+  "de": "https://www2.senado.leg.br/bdsf",
+  "para": "RDS035",
+  "detalhe": "mesmo OAI que RDS035"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS040",
+  "nome": "IBICT Dataverse",
+  "de": "https://repositoriopesquisas.ibict.br/",
+  "para": "https://ridi.ibict.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS043",
+  "nome": "RIDI - Repositório Institucional Digital do Ibict",
+  "de": "https://ridi.ibict.br/",
+  "para": "RDS040",
+  "detalhe": "mesmo OAI que RDS040"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS045",
+  "nome": "Repositório IDP",
+  "de": "https://repositorio.idp.edu.br/",
+  "para": "RDS034",
+  "detalhe": "mesmo OAI que RDS034"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS048",
+  "nome": "Repositório Institucional da Universidade de Brasília (RIUnB)",
+  "de": "https://repositorio.unb.br/",
+  "para": "RDS036",
+  "detalhe": "mesmo OAI que RDS036"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS060",
+  "nome": "Biblioteca Digital Brasileira de Teses e Dissertações da UEG",
+  "de": "https://www.bdtd.ueg.br/",
+  "para": "https://repositorio.ueg.br/jspui/",
+  "detalhe": "novo endereço → site ok, OAI não encontrado"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS062",
+  "nome": "Biblioteca Digital de Teses e Dissertações da PUC_GOAIS",
+  "de": "http://tede2.pucgoias.edu.br:8080/",
+  "para": "RDS061",
+  "detalhe": "mesmo OAI que RDS061"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS068",
+  "nome": "Repositório Institucional Rede CEDES",
+  "de": "http://www.cedes.ufsc.br:8080/xmlui",
+  "para": "https://repositorio.ufsc.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS088",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UNIFENAS",
+  "de": "http://tede2.unifenas.br:8080/jspui/",
+  "para": "https://tede.unifenas.br/jspui/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS089",
+  "nome": "Biblioteca Digital de Teses e Dissertações da Universidade Federal de Alfenas",
+  "de": "https://bdtd.unifal-mg.edu.br:8443/",
+  "para": "https://repositorio.unifal-mg.edu.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS091",
+  "nome": "Projetos e Dissertações em Sistemas de Informação e Gestão do Conhecimento",
+  "de": "http://www.fumec.br/revistas/index.php/sigc",
+  "para": "https://repositorio.fumec.br/xmlui/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "sem_uf",
+  "id": "RDS110",
+  "nome": "Repositório Acadêmico de Biblioteconomia e Ciência da Informação",
+  "de": "http://rabci.org/rabci/",
+  "detalhe": "UF não informada"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS111",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UEL",
+  "de": "http://www.bibliotecadigital.uel.br/",
+  "para": "https://repositorio.uel.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS122",
+  "nome": "Repositório Institucional da UEPG",
+  "de": "http://ri.uepg.br/riuepg",
+  "para": "RDS112",
+  "detalhe": "mesmo OAI que RDS112"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS126",
+  "nome": "Repositório de Outras Coleções Abertas da UTFPR",
+  "de": "http://repositorio.roca.utfpr.edu.br/jspui/",
+  "para": "https://repositorio.utfpr.edu.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS127",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UEPB",
+  "de": "http://tede.bc.uepb.edu.br/jspui/",
+  "para": "https://repositorio.uepb.edu.br/communities/7f322a8b-7e09-4a70-949a-27ccd2a0c9e3/search",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS129",
+  "nome": "Orbis - Repositório Institucional da Universidade Estadual da Paraíba",
+  "de": "https://repositorio.uepb.edu.br/home",
+  "para": "RDS127",
+  "detalhe": "mesmo OAI que RDS127"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS131",
+  "nome": "Repositório Institucional da UEPB",
+  "de": "http://dspace.bc.uepb.edu.br/jspui/",
+  "para": "https://repositorio.uepb.edu.br/communities/7f322a8b-7e09-4a70-949a-27ccd2a0c9e3/search",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS131",
+  "nome": "Repositório Institucional da UEPB",
+  "de": "http://dspace.bc.uepb.edu.br/jspui/",
+  "para": "RDS127",
+  "detalhe": "mesmo OAI que RDS127"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS137",
+  "nome": "Repositório Institucional Unifesspa",
+  "de": "https://repositorio.unifesspa.edu.br/",
+  "para": "https://ri.unifesspa.edu.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS144",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UNICAP",
+  "de": "http://tede2.unicap.br:8080/",
+  "para": "RDS010",
+  "detalhe": "mesmo OAI que RDS010"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS171",
+  "nome": "Repositório Institucional da UNIPAMPA",
+  "de": "http://dspace.unipampa.edu.br",
+  "para": "https://repositorio.unipampa.edu.br/",
+  "detalhe": "novo endereço → site ok, OAI não encontrado"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS200",
+  "nome": "Repositório Institucional do FGV",
+  "de": "https://bibliotecadigital.fgv.br/dspace/",
+  "para": "RDS189",
+  "detalhe": "mesmo OAI que RDS189"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS212",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UDESC",
+  "de": "https://pergamumweb.udesc.br/biblioteca/index.php",
+  "para": "https://repositorio.udesc.br/home",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS216",
+  "nome": "Repositório Institucional da UFSC",
+  "de": "https://repositorio.ufsc.br/",
+  "para": "RDS068",
+  "detalhe": "mesmo OAI que RDS068"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS229",
+  "nome": "Biblioteca Digital de Teses e Dissertações da FEI",
+  "de": "http://sofia.fei.edu.br/pergamum/biblioteca/",
+  "para": "https://repositorio.fei.edu.br/",
+  "detalhe": "novo endereço → site ok, OAI não encontrado"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS230",
+  "nome": "Biblioteca Digital de Teses e Dissertações da METODISTA",
+  "de": "http://tede.metodista.br/jspui/",
+  "para": "https://repositorio.metodista.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS232",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UNAERP",
+  "de": "http://tede.unaerp.br:8180/",
+  "para": "https://repositorio.unaerp.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS233",
+  "nome": "Biblioteca Digital de Teses e Dissertações da UNISANTOS",
+  "de": "http://biblioteca.unisantos.br",
+  "para": "https://tede.unisantos.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS240",
+  "nome": "Biblioteca Digital de Teses e Dissertações do FECAP",
+  "de": "http://tede.fecap.br/biblioteca/tede/",
+  "para": "RDS239",
+  "detalhe": "mesmo OAI que RDS239"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS250",
+  "nome": "Repositório Digital Livre Saber (LiSa)",
+  "de": "http://livresaber.sead.ufscar.br:8080/jspui/",
+  "para": "https://repositorio.ufscar.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS258",
+  "nome": "Repositório Institucional da Kroton",
+  "de": "http://repositorio.pgsskroton.com.br/",
+  "para": "https://repositorio.pgsscogna.com.br/cogna/pages/home/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "novo_endereco",
+  "id": "RDS259",
+  "nome": "Repositório Institucional da Metodista",
+  "de": "https://arkheia.metodista.br/jspui",
+  "para": "https://repositorio.metodista.br/",
+  "detalhe": "novo endereço → ok"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS259",
+  "nome": "Repositório Institucional da Metodista",
+  "de": "https://arkheia.metodista.br/jspui",
+  "para": "RDS230",
+  "detalhe": "mesmo OAI que RDS230"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS261",
+  "nome": "Repositório Institucional da UFSCar (RI UFSCar)",
+  "de": "https://repositorio.ufscar.br/",
+  "para": "RDS250",
+  "detalhe": "mesmo OAI que RDS250"
+ },
+ {
+  "tipo": "duplicata",
+  "id": "RDS262",
+  "nome": "Repositório Institucional da UNAERP",
+  "de": "https://repositorio.unaerp.br/home",
+  "para": "RDS232",
+  "detalhe": "mesmo OAI que RDS232"
+ }
+]

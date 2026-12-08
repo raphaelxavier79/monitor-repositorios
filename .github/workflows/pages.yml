@@ -1,0 +1,37 @@
+name: Publicar dash
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "dados/*.json", "cadastro/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar o site
+        run: |
+          mkdir -p _site/dados
+          cp -r site/* _site/
+          cp dados/atual.json dados/serie.json dados/sugestoes.json _site/dados/
+          [ -f cadastro/historico.csv ] && cp cadastro/historico.csv _site/dados/ || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

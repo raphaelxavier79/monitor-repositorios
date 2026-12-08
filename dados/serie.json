@@ -1,0 +1,55 @@
+[
+ {
+  "data": "2026-12-07",
+  "repositorios_coletados": 275,
+  "oai_ativo_distintos": 151,
+  "registros_total": 3452767,
+  "por_categoria": {
+   "Bloqueado": 14,
+   "OAI ativo": 169,
+   "Fora do ar / erro": 60,
+   "Outro sistema / não é repositório": 21,
+   "DSpace sem OAI exposto": 7,
+   "DSpace com OAI em erro": 4
+  },
+  "por_regiao": {
+   "Nordeste": 23,
+   "Norte": 15,
+   "Centro-Oeste": 33,
+   "Sudeste": 51,
+   "Sul": 29
+  },
+  "por_regiao_total": {
+   "Norte": 28,
+   "Nordeste": 41,
+   "Centro-Oeste": 49,
+   "—": 2,
+   "Sudeste": 107,
+   "Sul": 48
+  },
+  "por_natureza": {
+   "Universidade ou instituto federal": 83,
+   "Instituição privada": 32,
+   "Instituto de pesquisa": 11,
+   "Universidade estadual ou municipal": 14,
+   "Órgão de governo, legislativo ou judiciário": 9,
+   "Associação, conselho ou temático": 2
+  },
+  "por_familia_versao": {
+   "10.x": 12,
+   "9.x": 28,
+   "8.x": 16,
+   "7.x": 26,
+   "6.x": 21,
+   "5.x": 15,
+   "≤6 (não exposta)": 4,
+   "4.x": 13,
+   "não identificada": 2,
+   "7+ (não exposta)": 5,
+   "1.x": 1
+  },
+  "com_oai_capes": 38,
+  "com_openaire": 1,
+  "com_entidades": 12
+ }
+]

@@ -1,0 +1,74 @@
+name: Pedido de cadastro — aplicar
+
+# Só quem tem permissão de triagem ou escrita no repositório consegue pôr o rótulo "aprovado".
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  aplicar:
+    if: github.event.label.name == 'aprovado' && contains(github.event.issue.labels.*.name, 'cadastro')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Aplicar ao cadastro
+        id: aplicar
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          APROVADOR: ${{ github.actor }}
+        run: |
+          node scripts/pedido.js aplicar
+          echo "id=$(cat alterado.txt 2>/dev/null)" >> "$GITHUB_OUTPUT"
+
+      - name: Coletar o repositório incluído ou com nova URL
+        if: steps.aplicar.outputs.id != ''
+        env:
+          CONTATO: ${{ vars.CONTATO }}
+          ID: ${{ steps.aplicar.outputs.id }}
+        run: |
+          node coletor/coletar.js --contato "$CONTATO" --ids "$ID" --refazer --saida "dados/avulsas/$(date -u +%F)"
+          node coletor/coletar.js --contato "$CONTATO" --ids "$ID" --descobrir --saida "dados/avulsas/$(date -u +%F)" || true
+
+      - name: Agregar para o dash
+        run: node scripts/agregar.js
+
+      - name: Gravar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cadastro/ dados/
+          git commit -m "Cadastro: pedido #$NUM" || echo "Sem mudanças"
+          git pull --rebase
+          git push
+          gh workflow run pages.yml
+
+      - name: Comentar e fechar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          [ -f comentario.md ] || echo "Falha ao aplicar o pedido; veja o log da Action." > comentario.md
+          gh issue comment "$NUM" --body-file comentario.md
+          if grep -q "^✅" comentario.md; then gh issue close "$NUM" --reason completed; fi

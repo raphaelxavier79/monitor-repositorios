@@ -1,0 +1,9 @@
+# cache bruto da coleta (o conteúdo completo fica em coleta.json)
+dados/coletas/*/raw/
+dados/avulsas/*/raw/
+# arquivos temporários dos pedidos
+comentario.md
+alterado.txt
+node_modules/
+.DS_Store
+Thumbs.db

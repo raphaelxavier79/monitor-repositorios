@@ -1,0 +1,68 @@
+name: Coleta
+
+on:
+  schedule:
+    - cron: "0 10 1 * *"          # dia 1 de cada mês, 07:00 em Brasília
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "Teste: coletar só os N primeiros (vazio = todos). Testes não são gravados."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      CONTATO: ${{ vars.CONTATO }}
+      LIMITE: ${{ inputs.limite }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Coleta (site, REST, OAI)
+        run: |
+          ARGS="--concorrencia 6"
+          if [ -n "$LIMITE" ]; then ARGS="$ARGS --limite $LIMITE"; fi
+          node coletor/coletar.js --contato "$CONTATO" $ARGS
+
+      - name: Descoberta (OAI por plataforma e novo endereço)
+        run: |
+          ARGS="--concorrencia 6"
+          if [ -n "$LIMITE" ]; then ARGS="$ARGS --limite $LIMITE"; fi
+          node coletor/coletar.js --contato "$CONTATO" --descobrir $ARGS
+
+      - name: Agregar para o dash
+        run: node scripts/agregar.js
+
+      - name: Gravar resultados
+        if: ${{ inputs.limite == '' || inputs.limite == null }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/
+          git commit -m "Coleta $(date -u +%F)" || { echo "Sem mudanças"; exit 0; }
+          git pull --rebase
+          git push
+          gh workflow run pages.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Guardar a coleta como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coleta-${{ github.run_id }}
+          path: dados/coletas/
+          retention-days: 30

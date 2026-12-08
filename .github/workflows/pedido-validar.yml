@@ -1,0 +1,34 @@
+name: Pedido de cadastro — verificação
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  validar:
+    if: contains(github.event.issue.labels.*.name, 'cadastro')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verificar pedido
+        env:
+          # o texto da issue entra só como variável de ambiente, nunca no comando
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          CONTATO: ${{ vars.CONTATO }}
+        run: node scripts/pedido.js validar --contato "$CONTATO" || true
+      - name: Comentar resultado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUM" --body-file comentario.md

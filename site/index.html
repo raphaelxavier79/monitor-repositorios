@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoramento de Repositórios Brasileiros</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Monitoramento de Repositórios Brasileiros</h1>
+    <p class="sub">Versão provisória, para validar o fluxo de dados e de edição. O dash definitivo vem depois. <span id="rodada"></span></p>
+  </div>
+  <a class="botao primario" id="btnAdicionar" target="_blank" rel="noopener">+ Adicionar repositório</a>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="filtros">
+  <label>Região <select id="fRegiao"><option value="">Todas</option></select></label>
+  <label>UF <select id="fUF"><option value="">Todas</option></select></label>
+  <label>Natureza <select id="fNatureza"><option value="">Todas</option></select></label>
+  <label>Situação da coleta <select id="fCategoria"><option value="">Todas</option></select></label>
+  <label class="busca">Buscar <input id="fBusca" type="search" placeholder="nome, instituição, URL ou ID"></label>
+  <label class="check"><input type="checkbox" id="fFora"> mostrar fora do universo</label>
+</section>
+
+<section>
+  <h2><span id="contagem"></span></h2>
+  <div class="tabela-wrap">
+    <table id="tabela">
+      <thead><tr>
+        <th data-k="id">ID</th><th data-k="nome">Repositório</th><th data-k="uf">UF</th><th data-k="natureza">Natureza</th>
+        <th data-k="categoria">Situação</th><th data-k="versao">Software / versão</th><th data-k="registros" class="num">Registros</th><th></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Pendências para revisão <span class="contador" id="nPend"></span></h2>
+  <p class="sub">Sugestões geradas pela coleta: novos endereços encontrados, duplicatas e repositórios sem UF. Nada é alterado sem um pedido aprovado.</p>
+  <ul id="pendencias" class="pendencias"></ul>
+</section>
+
+<footer>
+  Dados coletados de páginas públicas, OAI-PMH e API REST dos próprios repositórios.
+  <a id="lnkRepo" target="_blank" rel="noopener">Código, cadastro e histórico de alterações no GitHub</a>.
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

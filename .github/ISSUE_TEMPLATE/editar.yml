@@ -1,0 +1,117 @@
+name: Editar repositório
+description: Corrigir ou atualizar dados de um repositório do cadastro
+title: "[Editar] "
+labels: ["cadastro", "editar"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha só o que muda; campos vazios ou com "(manter)" ficam como estão. Ao trocar a URL, a antiga vai para "URLs alternativas" e o novo endereço é testado.
+  - type: input
+    id: id
+    attributes:
+      label: ID do repositório
+      placeholder: RDS000
+    validations:
+      required: true
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do repositório
+  - type: input
+    id: url
+    attributes:
+      label: Nova URL
+      placeholder: https://
+  - type: input
+    id: instituicao
+    attributes:
+      label: Instituição
+  - type: dropdown
+    id: uf
+    attributes:
+      label: UF
+      options:
+        - "(manter)"
+        - "AC - Acre"
+        - "AL - Alagoas"
+        - "AP - Amapá"
+        - "AM - Amazonas"
+        - "BA - Bahia"
+        - "CE - Ceará"
+        - "DF - Distrito Federal"
+        - "ES - Espírito Santo"
+        - "GO - Goiás"
+        - "MA - Maranhão"
+        - "MT - Mato Grosso"
+        - "MS - Mato Grosso do Sul"
+        - "MG - Minas Gerais"
+        - "PA - Pará"
+        - "PB - Paraíba"
+        - "PR - Paraná"
+        - "PE - Pernambuco"
+        - "PI - Piauí"
+        - "RJ - Rio de Janeiro"
+        - "RN - Rio Grande do Norte"
+        - "RS - Rio Grande do Sul"
+        - "RO - Rondônia"
+        - "RR - Roraima"
+        - "SC - Santa Catarina"
+        - "SP - São Paulo"
+        - "SE - Sergipe"
+        - "TO - Tocantins"
+        - "Internacional / sem sede"
+      default: 0
+  - type: dropdown
+    id: esfera
+    attributes:
+      label: Esfera
+      options:
+        - "(manter)"
+        - "Federal"
+        - "Estadual"
+        - "Municipal"
+        - "Privada"
+        - "Não se aplica"
+      default: 0
+  - type: dropdown
+    id: natureza
+    attributes:
+      label: Natureza
+      options:
+        - "(manter)"
+        - "Universidade ou instituto federal"
+        - "Universidade estadual ou municipal"
+        - "Instituição privada"
+        - "Instituto de pesquisa"
+        - "Órgão de governo, legislativo ou judiciário"
+        - "Associação, conselho ou temático"
+      default: 0
+  - type: dropdown
+    id: situacao
+    attributes:
+      label: Situação
+      description: Use "ativo" para trazer de volta um repositório que estava fora do universo
+      options:
+        - "(manter)"
+        - "ativo"
+      default: 0
+  - type: input
+    id: outros_nomes
+    attributes:
+      label: Outros nomes
+  - type: input
+    id: urls_alternativas
+    attributes:
+      label: URLs alternativas
+      description: Separadas por |
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa
+    validations:
+      required: true

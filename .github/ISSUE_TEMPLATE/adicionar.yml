@@ -1,0 +1,103 @@
+name: Adicionar repositório
+description: Incluir um repositório no universo monitorado
+title: "[Adicionar] "
+labels: ["cadastro", "adicionar"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Depois de enviado, o endereço é testado automaticamente (site, OAI-PMH, versão) e o resultado aparece como comentário. A inclusão é aplicada quando alguém da equipe marca o pedido como **aprovado**.
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do repositório
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL do repositório
+      description: Endereço da página inicial (não do OAI), por exemplo https://repositorio.exemplo.edu.br/
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: instituicao
+    attributes:
+      label: Instituição
+    validations:
+      required: true
+  - type: dropdown
+    id: uf
+    attributes:
+      label: UF
+      options:
+        - "AC - Acre"
+        - "AL - Alagoas"
+        - "AP - Amapá"
+        - "AM - Amazonas"
+        - "BA - Bahia"
+        - "CE - Ceará"
+        - "DF - Distrito Federal"
+        - "ES - Espírito Santo"
+        - "GO - Goiás"
+        - "MA - Maranhão"
+        - "MT - Mato Grosso"
+        - "MS - Mato Grosso do Sul"
+        - "MG - Minas Gerais"
+        - "PA - Pará"
+        - "PB - Paraíba"
+        - "PR - Paraná"
+        - "PE - Pernambuco"
+        - "PI - Piauí"
+        - "RJ - Rio de Janeiro"
+        - "RN - Rio Grande do Norte"
+        - "RS - Rio Grande do Sul"
+        - "RO - Rondônia"
+        - "RR - Roraima"
+        - "SC - Santa Catarina"
+        - "SP - São Paulo"
+        - "SE - Sergipe"
+        - "TO - Tocantins"
+        - "Internacional / sem sede"
+    validations:
+      required: true
+  - type: dropdown
+    id: esfera
+    attributes:
+      label: Esfera
+      options:
+        - "Federal"
+        - "Estadual"
+        - "Municipal"
+        - "Privada"
+        - "Não se aplica"
+    validations:
+      required: true
+  - type: dropdown
+    id: natureza
+    attributes:
+      label: Natureza
+      options:
+        - "Universidade ou instituto federal"
+        - "Universidade estadual ou municipal"
+        - "Instituição privada"
+        - "Instituto de pesquisa"
+        - "Órgão de governo, legislativo ou judiciário"
+        - "Associação, conselho ou temático"
+    validations:
+      required: true
+  - type: input
+    id: outros_nomes
+    attributes:
+      label: Outros nomes
+      description: Siglas ou nomes alternativos, separados por |
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa
+      description: Por que incluir? (fonte da informação, contato com a instituição etc.)

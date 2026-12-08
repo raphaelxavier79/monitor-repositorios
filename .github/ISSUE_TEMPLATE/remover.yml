@@ -1,0 +1,37 @@
+name: Remover repositório
+description: Tirar um repositório do universo monitorado (o histórico é preservado)
+title: "[Remover] "
+labels: ["cadastro", "remover"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A remoção não apaga nada: o repositório passa a **fora do universo**, deixa de ser coletado e o motivo fica registrado. Para trazê-lo de volta, use "Editar" com Situação = ativo.
+  - type: input
+    id: id
+    attributes:
+      label: ID do repositório
+      placeholder: RDS000
+    validations:
+      required: true
+  - type: dropdown
+    id: motivo
+    attributes:
+      label: Motivo
+      options:
+        - "Não é repositório (catálogo, site institucional, portal)"
+        - "Duplicata de outro registro do cadastro"
+        - "Repositório extinto"
+        - "Fora do escopo da pesquisa"
+        - "Outro"
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+      description: "Detalhe o motivo, por exemplo: duplicata de qual ID"
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa
