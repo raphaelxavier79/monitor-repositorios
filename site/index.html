@@ -39,7 +39,7 @@
 
   <div class="chart-grid">
     <section class="panel">
-      <div class="panel-head"><h2>Situação da coleta</h2></div>
+      <div class="panel-head"><h2>Situação da coleta</h2><span class="chart-note" id="dataSituacao" style="margin:0"></span></div>
       <div class="chart" id="gCategoria"></div>
       <p class="chart-note">Situação na última coleta. "OAI ativo" significa que o endpoint respondeu ao Identify.</p>
     </section>
@@ -112,7 +112,7 @@
     <table id="tabela">
       <thead><tr>
         <th data-k="id">ID</th><th data-k="nome">Repositório</th><th data-k="uf">UF</th><th data-k="natureza">Natureza</th>
-        <th data-k="categoria">Situação</th><th data-k="versao">Software / versão</th><th data-k="registros" class="num">Registros</th><th>Formatos</th><th></th>
+        <th data-k="categoria">Situação <span id="thData" style="font-weight:400"></span></th><th data-k="versao">Software / versão</th><th data-k="registros" class="num">Registros</th><th>Formatos</th><th></th>
       </tr></thead>
       <tbody></tbody>
     </table>

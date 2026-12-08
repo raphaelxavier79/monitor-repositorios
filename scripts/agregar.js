@@ -75,7 +75,11 @@ function main() {
   if (fs.existsSync(AVULSAS)) for (const d of fs.readdirSync(AVULSAS).sort()) {
     const f = path.join(AVULSAS, d, 'coleta.json');
     if (!fs.existsSync(f)) continue;
-    for (const o of JSON.parse(fs.readFileSync(f, 'utf8'))) if (!ultimaPorId[o.id] || ultimaPorId[o.id]._rodada < d) ultimaPorId[o.id] = { ...o, _rodada: d, _avulsa: true };
+    // pastas avulsas: AAAA-MM-DD_HHMM (uma por verificação); vence a mais recente
+    for (const o of JSON.parse(fs.readFileSync(f, 'utf8'))) {
+      const ant = ultimaPorId[o.id];
+      if (!ant || (ant._ordem || ant._rodada) < d) ultimaPorId[o.id] = { ...o, _rodada: d.slice(0, 10), _ordem: d, _avulsa: true };
+    }
   }
 
   // ------------------------------------------------ retrato atual por repositório

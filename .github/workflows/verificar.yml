@@ -1,0 +1,53 @@
+name: Verificar repositórios
+
+# Coleta na hora um ou mais repositórios do cadastro, sem esperar a coleta mensal.
+# O resultado atualiza o dash, mas não entra na série histórica (que usa só as coletas completas).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "IDs separados por vírgula (ex.: RDS132,RDS024)"
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CONTATO: ${{ vars.CONTATO }}
+      IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Coletar
+        run: |
+          IDS="$(echo "$IDS" | tr -d ' ' | tr 'a-z' 'A-Z')"
+          if ! echo "$IDS" | grep -Eq '^RDS[0-9]+(,RDS[0-9]+)*$'; then echo "IDs inválidos: $IDS"; exit 1; fi
+          PASTA="dados/avulsas/$(date -u +%F_%H%M)"
+          node coletor/coletar.js --contato "$CONTATO" --ids "$IDS" --refazer --saida "$PASTA"
+          node coletor/coletar.js --contato "$CONTATO" --ids "$IDS" --descobrir --saida "$PASTA" || true
+          echo "## Resultado" >> "$GITHUB_STEP_SUMMARY"
+          node -e "const c=require('./$PASTA/coleta.json');for(const o of c)console.log('- **'+o.id+'** '+o.nome+': '+o.resumo.status+(o.resumo.software?' ('+o.resumo.software+' '+o.resumo.versao+')':''))" >> "$GITHUB_STEP_SUMMARY"
+      - name: Agregar para o dash
+        run: node scripts/agregar.js
+      - name: Gravar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/
+          git commit -m "Verificação avulsa: $IDS" || { echo "Sem mudanças"; exit 0; }
+          git pull --rebase
+          git push
+          gh workflow run pages.yml

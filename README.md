@@ -31,7 +31,7 @@ cadastro/repositorios.csv  ──►  coletor (GitHub Actions, todo dia 1º)  �
 | `scripts/pedido.js` | Verifica e aplica os pedidos das issues |
 | `scripts/servir.js` | Servidor local para ver o dash antes de publicar |
 | `dados/coletas/AAAA-MM-DD/` | `coleta.json` (completo) e `coleta.csv` (tabela plana) de cada rodada |
-| `dados/avulsas/` | Coletas pontuais de repositórios recém-incluídos ou com URL alterada |
+| `dados/avulsas/` | Verificações pontuais (Action *Verificar repositórios*, repositório recém-incluído ou com URL alterada): atualizam o dash, mas não entram na série histórica |
 | `dados/atual.json`, `serie.json`, `sugestoes.json` | O que o dash lê |
 | `site/` | O dash (por enquanto, uma versão provisória para validar o fluxo) |
 
@@ -46,6 +46,10 @@ cadastro/repositorios.csv  ──►  coletor (GitHub Actions, todo dia 1º)  �
 7. Para testar a coleta: **Actions → Coleta → Run workflow** com `limite` = 5. Testes não são gravados. Com o campo vazio, roda a coleta completa (de 30 a 60 minutos).
 
 Para que outras pessoas aprovem pedidos, convide-as como colaboradoras com papel **Triage** ou superior: só quem tem esse papel consegue pôr o rótulo `aprovado`.
+
+## Verificar um repositório na hora
+
+A situação mostrada no dash é a da data da coleta, e os repositórios oscilam. Para conferir um repositório sem esperar a coleta mensal, vá em **Actions → Verificar repositórios → Run workflow** e informe os IDs (ex.: `RDS132,RDS024`). Em um ou dois minutos o resultado aparece no resumo da Action e no dash, com a data da verificação.
 
 ## Rodar localmente
 

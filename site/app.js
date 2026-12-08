@@ -22,7 +22,10 @@
     return;
   }
   const R = atual.repositorios.map(r => ({ ...r, software_n: r.software || 'não identificado' }));
-  $('#rodada').textContent = `Última coleta: ${new Date(atual.ultima_rodada + 'T12:00').toLocaleDateString('pt-BR')}.`;
+  const dataUlt = new Date(atual.ultima_rodada + 'T12:00').toLocaleDateString('pt-BR');
+  $('#rodada').textContent = `Última coleta: ${dataUlt}.`;
+  $('#thData').textContent = `(em ${dataUlt})`;
+  $('#dataSituacao').textContent = `coleta de ${dataUlt}`;
 
   // ------------------------------------------------ vocabulários fixos (a cor segue a categoria, nunca a posição)
   const REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
@@ -153,11 +156,11 @@
         <td class="titulo"><a href="${esc(r.url_final || r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a><div class="inst">${esc(r.instituicao)}${r.duplicata_de ? ` · <em>mesmo OAI que ${esc(r.duplicata_de)}</em>` : ''}${r.situacao === 'fora_do_universo' ? ` · <em>fora do universo: ${esc(r.motivo_situacao)}</em>` : ''}</div></td>
         <td>${esc(r.uf)}</td>
         <td>${esc(r.natureza)}</td>
-        <td><span class="status" data-tip="${esc(r.status)}"><i style="background:${COR_CAT[r.categoria] || 'var(--s-neutral)'}"></i>${esc(r.categoria)}</span></td>
+        <td><span class="status" data-tip="${esc(r.status)}<br><small>coleta de ${r.rodada ? new Date(r.rodada + 'T12:00').toLocaleDateString('pt-BR') : '—'}${r.coleta_avulsa ? ' (verificação avulsa)' : ''}</small>"><i style="background:${COR_CAT[r.categoria] || 'var(--s-neutral)'}"></i>${esc(r.categoria)}</span>${r.rodada && r.rodada !== atual.ultima_rodada ? `<div class="inst">em ${new Date(r.rodada + 'T12:00').toLocaleDateString('pt-BR')}</div>` : ''}</td>
         <td>${esc([r.software, r.versao].filter(Boolean).join(' ') || '—')}</td>
         <td class="num">${fmt(r.registros)}</td>
         <td>${FMT_CHAVE.filter(([k]) => r[k]).map(([, n]) => `<span class="chip">${n}</span>`).join('')}${r.entidades === 'sim' ? '<span class="chip">entidades</span>' : ''}</td>
-        <td class="acoes"><a href="${issue('editar.yml', { id: r.id, title: `[Editar] ${r.id} ${r.nome}` })}" target="_blank" rel="noopener">editar</a>${r.situacao !== 'fora_do_universo' ? `<a href="${issue('remover.yml', { id: r.id, title: `[Remover] ${r.id} ${r.nome}` })}" target="_blank" rel="noopener">remover</a>` : ''}</td>
+        <td class="acoes">${repo ? `<a href="https://github.com/${repo}/actions/workflows/verificar.yml" target="_blank" rel="noopener" data-tip="Abre a Action &quot;Verificar repositórios&quot;: clique em Run workflow e informe ${esc(r.id)}">verificar agora</a>` : ''}<a href="${issue('editar.yml', { id: r.id, title: `[Editar] ${r.id} ${r.nome}` })}" target="_blank" rel="noopener">editar</a>${r.situacao !== 'fora_do_universo' ? `<a href="${issue('remover.yml', { id: r.id, title: `[Remover] ${r.id} ${r.nome}` })}" target="_blank" rel="noopener">remover</a>` : ''}</td>
       </tr>`).join('') || '<tr><td colspan="9" class="inst" style="text-align:center;padding:30px">Nenhum repositório no filtro.</td></tr>';
   }
   document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => { ordem = { k: th.dataset.k, dir: ordem.k === th.dataset.k ? -ordem.dir : 1 }; tabela(); }));

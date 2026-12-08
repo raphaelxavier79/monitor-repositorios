@@ -120,7 +120,7 @@ td.titulo{ min-width:260px; max-width:420px; }
 td.titulo a{ font-weight:600; text-decoration:none; }
 td.titulo a:hover{ text-decoration:underline; }
 .inst{ color:var(--text-muted); font-size:12px; }
-.acoes a{ font-size:12px; margin-right:8px; white-space:nowrap; }
+.acoes a{ font-size:12px; display:block; white-space:nowrap; line-height:1.7; }
 .chip{ display:inline-flex; align-items:center; height:20px; padding:0 7px; border-radius:6px; font-size:11px; font-weight:700; background:var(--blue-pale); color:var(--blue-dark); margin:0 3px 3px 0; }
 .status{ display:inline-flex; align-items:center; gap:6px; font-size:12px; white-space:nowrap; }
 .status i{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }

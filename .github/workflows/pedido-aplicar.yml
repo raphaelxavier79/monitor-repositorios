@@ -44,8 +44,9 @@ jobs:
           CONTATO: ${{ vars.CONTATO }}
           ID: ${{ steps.aplicar.outputs.id }}
         run: |
-          node coletor/coletar.js --contato "$CONTATO" --ids "$ID" --refazer --saida "dados/avulsas/$(date -u +%F)"
-          node coletor/coletar.js --contato "$CONTATO" --ids "$ID" --descobrir --saida "dados/avulsas/$(date -u +%F)" || true
+          PASTA="$(date -u +%F_%H%M)"
+          node coletor/coletar.js --contato "$CONTATO" --ids "$ID" --refazer --saida "dados/avulsas/$PASTA"
+          node coletor/coletar.js --contato "$CONTATO" --ids "$ID" --descobrir --saida "dados/avulsas/$PASTA" || true
 
       - name: Agregar para o dash
         run: node scripts/agregar.js
