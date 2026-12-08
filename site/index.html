@@ -7,49 +7,130 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Monitoramento de Repositórios Brasileiros</h1>
-    <p class="sub">Versão provisória, para validar o fluxo de dados e de edição. O dash definitivo vem depois. <span id="rodada"></span></p>
-  </div>
-  <a class="botao primario" id="btnAdicionar" target="_blank" rel="noopener">+ Adicionar repositório</a>
+<div id="tip"></div>
+
+<header class="masthead">
+  <div class="wordmark">RDS Brasil <span>Monitoramento de repositórios</span></div>
+  <h1>Repositórios digitais brasileiros: situação técnica e interoperabilidade</h1>
+  <p>Levantamento automático, via OAI-PMH, páginas públicas e API REST dos próprios repositórios, de software, versão, formatos de metadados, volume de registros e disponibilidade. <span id="rodada"></span></p>
 </header>
 
-<section class="kpis" id="kpis"></section>
+<div class="wrap">
+  <div class="stats" id="kpis"></div>
 
-<section class="filtros">
-  <label>Região <select id="fRegiao"><option value="">Todas</option></select></label>
-  <label>UF <select id="fUF"><option value="">Todas</option></select></label>
-  <label>Natureza <select id="fNatureza"><option value="">Todas</option></select></label>
-  <label>Situação da coleta <select id="fCategoria"><option value="">Todas</option></select></label>
-  <label class="busca">Buscar <input id="fBusca" type="search" placeholder="nome, instituição, URL ou ID"></label>
-  <label class="check"><input type="checkbox" id="fFora"> mostrar fora do universo</label>
-</section>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Filtros</h2>
+      <div class="panel-actions">
+        <label class="toggle"><input type="checkbox" id="fFora"> incluir fora do universo</label>
+        <button class="ghost small" id="btnLimpar">Limpar filtros</button>
+      </div>
+    </div>
+    <div class="filter-grid">
+      <div class="field"><label for="fRegiao">Região</label><select id="fRegiao"><option value="">Todas</option></select></div>
+      <div class="field"><label for="fUF">UF</label><select id="fUF"><option value="">Todas</option></select></div>
+      <div class="field"><label for="fNatureza">Natureza</label><select id="fNatureza"><option value="">Todas</option></select></div>
+      <div class="field"><label for="fCategoria">Situação da coleta</label><select id="fCategoria"><option value="">Todas</option></select></div>
+      <div class="field"><label for="fFamilia">Versão do DSpace</label><select id="fFamilia"><option value="">Todas</option></select></div>
+      <div class="field"><label for="fBusca">Buscar</label><input id="fBusca" type="search" placeholder="nome, instituição, URL ou ID"></div>
+    </div>
+    <p class="chart-note">Os gráficos também filtram: clique numa barra, num estado do mapa ou numa fatia. Gráficos e indicadores não contam duas vezes o mesmo repositório cadastrado com dois endereços.</p>
+  </section>
 
-<section>
-  <h2><span id="contagem"></span></h2>
-  <div class="tabela-wrap">
+  <div class="chart-grid">
+    <section class="panel">
+      <div class="panel-head"><h2>Situação da coleta</h2></div>
+      <div class="chart" id="gCategoria"></div>
+      <p class="chart-note">Situação na última coleta. "OAI ativo" significa que o endpoint respondeu ao Identify.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Por estado</h2>
+        <select id="mapaMetrica" class="mini-select" aria-label="Métrica do mapa">
+          <option value="ativos">com OAI ativo</option>
+          <option value="total">endereços no cadastro</option>
+          <option value="pct">% com OAI ativo</option>
+        </select>
+      </div>
+      <div class="tilemap" id="gMapa"></div>
+      <div class="ramp" id="mapaEscala"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Por região</h2></div>
+      <div class="legend"><span><i style="background:var(--c-with)"></i>com OAI ativo</span><span><i style="background:var(--c-without)"></i>demais</span></div>
+      <div class="chart" id="gRegiao"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Por natureza da instituição</h2></div>
+      <div class="legend"><span><i style="background:var(--c-with)"></i>com OAI ativo</span><span><i style="background:var(--c-without)"></i>demais</span></div>
+      <div class="chart" id="gNatureza"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Versões do DSpace</h2></div>
+      <div class="legend"><span><i style="background:var(--c-with)"></i>7 ou mais recente</span><span><i style="background:var(--c-old)"></i>6 ou anterior (sem suporte)</span></div>
+      <div class="chart" id="gFamilia"></div>
+      <p class="chart-note">Entre os repositórios com OAI ativo que rodam DSpace.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Software</h2></div>
+      <div class="donut-wrap" id="gSoftware"></div>
+      <p class="chart-note">Entre os repositórios com OAI ativo.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Interoperabilidade</h2></div>
+      <div class="chart" id="gInterop"></div>
+      <p class="chart-note">Formatos e recursos expostos, em % dos repositórios com OAI ativo.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Versão detectada × levantamento manual</h2></div>
+      <div class="chart" id="gManual"></div>
+      <p class="chart-note">Comparação com a versão anotada na planilha original (dez/2025–jan/2026).</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Série histórica</h2></div>
+    <div id="gSerie"></div>
+  </section>
+
+  <div class="results-head">
+    <h2>Repositórios</h2>
+    <div class="panel-actions">
+      <span class="results-count"><span class="num" id="contagem">0</span><span id="contagemNota"> no filtro</span></span>
+      <button class="ghost small" id="btnExportar">Exportar Excel</button>
+      <a class="botao" id="btnAdicionar" target="_blank" rel="noopener">+ Adicionar repositório</a>
+    </div>
+  </div>
+  <div class="table-scroll">
     <table id="tabela">
       <thead><tr>
         <th data-k="id">ID</th><th data-k="nome">Repositório</th><th data-k="uf">UF</th><th data-k="natureza">Natureza</th>
-        <th data-k="categoria">Situação</th><th data-k="versao">Software / versão</th><th data-k="registros" class="num">Registros</th><th></th>
+        <th data-k="categoria">Situação</th><th data-k="versao">Software / versão</th><th data-k="registros" class="num">Registros</th><th>Formatos</th><th></th>
       </tr></thead>
       <tbody></tbody>
     </table>
   </div>
-</section>
 
-<section>
-  <h2>Pendências para revisão <span class="contador" id="nPend"></span></h2>
-  <p class="sub">Sugestões geradas pela coleta: novos endereços encontrados, duplicatas e repositórios sem UF. Nada é alterado sem um pedido aprovado.</p>
-  <ul id="pendencias" class="pendencias"></ul>
-</section>
+  <section class="panel pend">
+    <div class="panel-head"><h2>Pendências para revisão <span class="contador" id="nPend"></span></h2></div>
+    <p class="chart-note">Sugestões geradas pela coleta: novos endereços, duplicatas e repositórios sem UF. Nada muda no cadastro sem um pedido aprovado.</p>
+    <ul id="pendencias" class="pendencias"></ul>
+  </section>
+</div>
 
-<footer>
-  Dados coletados de páginas públicas, OAI-PMH e API REST dos próprios repositórios.
-  <a id="lnkRepo" target="_blank" rel="noopener">Código, cadastro e histórico de alterações no GitHub</a>.
+<footer class="app-footer">
+  Dados coletados de páginas públicas, OAI-PMH e API REST dos próprios repositórios.<br>
+  <a id="lnkRepo" target="_blank" rel="noopener">Código, cadastro e histórico de alterações no GitHub</a>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
